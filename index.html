@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>תזכורת גלולה</title>
+<meta name="theme-color" content="#E87A99">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="גלולה">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button type="button" class="settings-btn" id="open-settings-btn" aria-label="הגדרות">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+  <h1>תזכורת גלולה</h1>
+</header>
+
+<main id="app">
+
+  <!-- היום -->
+  <section id="view-today" class="view active">
+    <div id="today-card" class="today-card hidden">
+      <div class="today-date" id="today-date-label"></div>
+      <div class="pill-badge" id="today-pill-badge"></div>
+      <div class="today-status" id="today-status"></div>
+      <button type="button" class="btn-primary" id="today-take-btn">סימון: לקחתי היום</button>
+      <button type="button" class="btn-secondary hidden" id="today-undo-btn">ביטול הסימון</button>
+    </div>
+    <div id="today-empty" class="empty-state hidden">
+      <p>לא הוגדרה עדיין חבילת גלולות.</p>
+      <button type="button" class="btn-primary" id="goto-settings-btn">מעבר להגדרות</button>
+    </div>
+  </section>
+
+  <!-- לוח שנה -->
+  <section id="view-calendar" class="view">
+    <div class="cal-header">
+      <button type="button" id="cal-prev" class="cal-nav">‹</button>
+      <div id="cal-month-label" class="cal-month-label"></div>
+      <button type="button" id="cal-next" class="cal-nav">›</button>
+    </div>
+    <div class="cal-weekdays">
+      <span>א</span><span>ב</span><span>ג</span><span>ד</span><span>ה</span><span>ו</span><span>ש</span>
+    </div>
+    <div id="cal-grid" class="cal-grid"></div>
+    <div class="cal-legend">
+      <div class="legend-item"><span class="dot dot-taken"></span>נלקחה</div>
+      <div class="legend-item"><span class="dot dot-missed"></span>לא נלקחה</div>
+      <div class="legend-item"><span class="dot dot-placebo"></span>גלולה לבנה</div>
+    </div>
+    <p class="hint">אפשר ללחוץ על יום (עד היום) כדי לסמן/לבטל סימון ידני.</p>
+  </section>
+
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-view="today">
+    <span class="icon">
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <g transform="rotate(-35 12 12)">
+          <path d="M12 8h4a4 4 0 0 1 0 8h-4z" fill="#E87A99"></path>
+          <path d="M12 8H8a4 4 0 0 0 0 8h4z" fill="#FFFFFF"></path>
+          <rect x="3" y="8" width="18" height="8" rx="4" fill="none" stroke="#C85777" stroke-width="1.4"></rect>
+          <line x1="12" y1="8" x2="12" y2="16" stroke="#C85777" stroke-width="1.2"></line>
+        </g>
+      </svg>
+    </span>
+    <span>היום</span>
+  </button>
+  <button class="tab" data-view="calendar">
+    <span class="icon">
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <rect x="3" y="5" width="18" height="16" rx="2.5" fill="#FFFFFF" stroke="#C85777" stroke-width="1.4"></rect>
+        <path d="M3.5 9.5V8a2.5 2.5 0 0 1 2.5-2.5h12A2.5 2.5 0 0 1 20.5 8v1.5z" fill="#E87A99"></path>
+        <rect x="7.5" y="2.3" width="2" height="4.4" rx="1" fill="#C85777"></rect>
+        <rect x="14.5" y="2.3" width="2" height="4.4" rx="1" fill="#C85777"></rect>
+        <circle cx="8" cy="15" r="1.5" fill="#4C9377"></circle>
+        <circle cx="12" cy="15" r="1.5" fill="#B85454"></circle>
+        <circle cx="16" cy="15" r="1.5" fill="#C8A8D6"></circle>
+      </svg>
+    </span>
+    <span>לוח שנה</span>
+  </button>
+</nav>
+
+<div id="settings-modal" class="modal-backdrop hidden">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3>הגדרות</h3>
+      <button type="button" class="icon-btn" id="close-settings-btn" aria-label="סגירה">✕</button>
+    </div>
+
+    <h2>הרכב החבילה</h2>
+    <form id="settings-form">
+      <label>תאריך התחלה (יום הגלולה הראשונה בחבילה)
+        <div class="date-field-wrap">
+          <input type="date" id="s-start" required>
+          <div class="date-display" id="s-start-display"></div>
+        </div>
+      </label>
+      <div class="row2">
+        <label>גלולות רגילות בחבילה
+          <input type="number" id="s-active" min="1" step="1" required>
+        </label>
+        <label>גלולות לבנות (דמה) בחבילה
+          <input type="number" id="s-placebo" min="0" step="1" required>
+        </label>
+      </div>
+      <div class="preview-box" id="s-preview"></div>
+      <button type="submit" class="btn-primary">שמירה</button>
+    </form>
+    <p class="hint">המחזור חוזר אוטומטית שוב ושוב לפי ההרכב הזה, החל מתאריך ההתחלה. עדכון התאריך או ההרכב ישפיע על כל הלוח - כולל תאריכים שכבר עברו.</p>
+
+    <h2>איפוס</h2>
+    <button type="button" class="btn-secondary" id="reset-history-btn">איפוס היסטוריית סימונים (לקחתי / לא לקחתי)</button>
+    <p class="hint">כל המידע נשמר רק בטלפון הזה.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
